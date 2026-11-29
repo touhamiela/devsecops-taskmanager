@@ -30,14 +30,21 @@ pipeline {
                 }
             }
         }
+
         stage('SonarQube Analysis') {
             steps {
                 echo 'Analyse de la qualite du code avec SonarQube'
-                withSonarQubeEnv('SonarQube') {
-                   sh './mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:3.11.0.3922:sonar -Dsonar.projectKey=taskmanager'
+                withCredentials([string(credentialsId: 'sonarqube-token', variable: 'SONAR_TOKEN')]) {
+                    sh '''
+                        ./mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:3.11.0.3922:sonar \
+                        -Dsonar.projectKey=taskmanager \
+                        -Dsonar.host.url=http://localhost:9000 \
+                        -Dsonar.token=$SONAR_TOKEN
+                    '''
                 }
             }
         }
+
         stage('Docker Build') {
             steps {
                 echo 'Construction de l image Docker'
