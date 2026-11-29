@@ -34,7 +34,7 @@ pipeline {
             steps {
                 echo 'Analyse de la qualite du code avec SonarQube'
                 withSonarQubeEnv('SonarQube') {
-                    sh './mvnw sonar:sonar -Dsonar.projectKey=taskmanager'
+                   sh './mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:3.11.0.3922:sonar -Dsonar.projectKey=taskmanager'
                 }
             }
         }
