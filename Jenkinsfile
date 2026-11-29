@@ -37,7 +37,7 @@ pipeline {
                 withCredentials([string(credentialsId: 'sonarqube-token', variable: 'SONAR_TOKEN')]) {
                     sh '''
                         ./mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:3.11.0.3922:sonar \
-                        -Dsonar.projectKey=taskmanager \
+                        -Dsonar.projectKey=TaskManager \
                         -Dsonar.host.url=http://localhost:9000 \
                         -Dsonar.token=$SONAR_TOKEN
                     '''
