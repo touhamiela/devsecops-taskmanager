@@ -3,7 +3,6 @@ pipeline {
     agent any
 
     stages {
-
         stage('Checkout') {
             steps {
                 echo 'Recuperation du projet depuis GitHub'
@@ -21,8 +20,14 @@ pipeline {
 
         stage('Test') {
             steps {
-                echo 'Execution des tests unitaires'
-                sh './mvnw test'
+                echo 'Execution des tests unitaires avec MySQL'
+                withEnv([
+                    'DB_URL=jdbc:mysql://10.0.2.2:3306/taskmanager_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC',
+                    'DB_USERNAME=root',
+                    'DB_PASSWORD='
+                ]) {
+                    sh './mvnw test'
+                }
             }
         }
 
@@ -38,9 +43,9 @@ pipeline {
         success {
             echo 'Pipeline termine avec succes !'
         }
-
         failure {
             echo 'Echec du pipeline. Consultez les logs.'
         }
     }
 }
+
