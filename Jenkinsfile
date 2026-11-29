@@ -30,7 +30,14 @@ pipeline {
                 }
             }
         }
-
+        stage('SonarQube Analysis') {
+            steps {
+                echo 'Analyse de la qualite du code avec SonarQube'
+                withSonarQubeEnv('SonarQube') {
+                    sh './mvnw sonar:sonar -Dsonar.projectKey=taskmanager'
+                }
+            }
+        }
         stage('Docker Build') {
             steps {
                 echo 'Construction de l image Docker'
