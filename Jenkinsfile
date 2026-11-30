@@ -45,11 +45,12 @@ pipeline {
             }
         }
 
-        stage('OWASP Dependency-Check') {
+                stage('OWASP Dependency-Check') {
             steps {
                 echo 'Analyse des dependances avec OWASP Dependency-Check'
                 sh '''
                     ./mvnw org.owasp:dependency-check-maven:12.2.2:check \
+                    -DautoUpdate=false \
                     -Dformat=HTML \
                     -DfailBuildOnCVSS=7
                 '''
