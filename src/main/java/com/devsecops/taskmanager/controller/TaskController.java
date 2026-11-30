@@ -34,6 +34,7 @@ public class TaskController {
     public ResponseEntity<Task> getById(@PathVariable Long id) {
 
         return ResponseEntity.ok(taskService.getById(id));
+        //addd
     }
 
     // POST : ajouter une tâche
