@@ -49,7 +49,7 @@ pipeline {
             steps {
                 echo 'Analyse des dependances avec OWASP Dependency-Check'
                 sh '''
-                    ./mvnw org.owasp:dependency-check-maven:13.0.0:check \
+                    ./mvnw org.owasp:dependency-check-maven:12.2.2:check \
                     -Dformat=HTML \
                     -DfailBuildOnCVSS=7
                 '''
