@@ -45,6 +45,23 @@ pipeline {
             }
         }
 
+        stage('OWASP Dependency-Check') {
+            steps {
+                echo 'Analyse des dependances avec OWASP Dependency-Check'
+                sh '''
+                    ./mvnw org.owasp:dependency-check-maven:13.0.0:check \
+                    -Dformat=HTML \
+                    -DfailBuildOnCVSS=7
+                '''
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'target/dependency-check-report.html',
+                                     allowEmptyArchive: true
+                }
+            }
+        }
+
         stage('Docker Build') {
             steps {
                 echo 'Construction de l image Docker'
